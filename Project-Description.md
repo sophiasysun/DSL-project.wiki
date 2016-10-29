@@ -16,6 +16,8 @@ My program currently takes the following information: the clef, key signature, a
 
 I also created various arrays to translate from any chord (given its chord root, quality, inversion or root note, and duration) into a syntax that LilyPond can interpret. 
 
+
+
 _Method 1_
 
 One design decision I have yet to make is how the user will specify the duration of a note. For people who are more knowledgeable in music, they know that if a song is in 4/4 time and they want to specify half a beat, they will want to have an eighth note. More specifically, in 4/4:
@@ -24,6 +26,8 @@ One design decision I have yet to make is how the user will specify the duration
 + the quarter note receives 1 beat, 
 + the eighth note receives half a beat, and etc. 
 Thus, in 4/4 time, if a user wants to specify a measure in which chord A is a quarter note, chord B is an eighth note, chord C is a half note, and chord D is an eighth note, the command would look like this: A4, B8, C2, D8. The "bigger" the integer, the shorter the duration of the note (an eighth note, represented by "8", means 1/8th the duration of the entire measure.)
+
+
 
 _Method 2_
 
@@ -54,6 +58,44 @@ As you can see, you can translate a value in Method 2 into its equivalent value 
 
 As of now, I think I will allow the user to choose either, and when parsing, I will do the calculations necessary.
 
+
+
 _Current idea for language design_
 
-One problem with LilyPond is that when specifying corresponding lyrics and notes, I don't think LilyPond allows the 
+One problem with LilyPond is that when specifying corresponding lyrics and notes, I don't think LilyPond allows more than one word per note/chord. This might prove to be a problem if the user wants to print sheet music that has more than one word per note/chord. However, I think that if the user specified multiple words with underscores between them, the user might be able to trick LilyPond into thinking that it's all one word. I'll do more research into how LilyPond would handle this. So far, a useful tool has been this site: http://lilybin.com/, which puts LilyPond input code and output side by side and compiles the sheet music whenever you'd like it to! 
+
+_Problem_ 
+
+My original idea was to have the user submit a text file, with each chord name (and optional corresponding lyrics) on a different line. I wanted the user to just be able to copy/paste chord names from a chord sheet. However, this might be a bad idea for several reasons. First of all, this means that my parser would have to understand a lot of different possible ways of expressing a chord. Second of all, this also means that this project would have a very, very limited language design aspect. 
+
+
+_Solution_ 
+
+As of now, the following is my idea for the instructions for writing the input txt file:
+
+
+"Clef", "SongKey", "SongQuality", "timeSignatureTop/timeSignatureBottom", "Method 1"
+
+["ChordRoot" "ChordQuality" {ChordInversion | BottomNote} "ChordDuration"]*
+
+
+
+
+The first line of the txt file must contain all the information specified.
+
+The second line of the chord is more flexible. The user must specify the chord root, chord quality, and chord duration. However, the user can either specify ChordInversion OR specify BottomNote, which are two different representations for the inversion of chord, or neither. The user cannot specify both ChordInversion and BottomNote (it's redundant information).
+
+Given that {ChordInversion | BottomNote} are optional, and the information following it, ChordDuration, is not optional, I thought it might be easier to have the order of the input be ["ChordRoot" "ChordQuality" "ChordDuration" {ChordInversion | BottomNote} ]*, which would make it easier to parse. However, intuitively, chord are usually represented with information in order of ["ChordRoot" "ChordQuality" {ChordInversion | BottomNote} "ChordDuration"]*, so this would be a more intuitive input.
+
+
+
+_Sample valid input for one measure of music_ 
+
+Treble, G Major, 4/4, 1
+
+g major 2
+G Major b 8
+D Major 2 8
+A minor E 4
+
+As you can tell, I can accept strings regardless of whether they contain upper case or lower case letters. This is because I can just call "toLowerCase()" on any input string.
