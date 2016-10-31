@@ -57,8 +57,11 @@ By Sunday, 11/19: try to finish the website/external tools?
 
 ## Contingency plan
 
-What obstacles (technical and logistical) might you encounter while working on your project? How will you look out for them, overcome them, or work around them?
+What obstacles (technical and logistical) might you encounter while working on your project? 
 
+I think obstacles include parsing in Java. Like Prof. Ben said, there are definitely challenges to parsing in Java that I wouldn't encounter if I used Scala to parse. However, I'm very reluctant to move my existing code over to Scala.
+
+The logistical obstacle I envision is having the output txt file from my Java program be directly inputted into a LilyPond program. Ideally, the user would upload a txt file and directly get a LilyPond sheet music score, instead of only getting a txt file in LilyPond syntax that the user can then input into LilyPond (this would require the user to download LilyPond).
 
 
 ## Teamwork plan 
