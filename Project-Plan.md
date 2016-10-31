@@ -50,7 +50,7 @@ Ideally, I can create a website that "hosts" my DSL.
 
 I don't expect there to be many GUIs for this, aside from the upload button, but at this point, I don't even know if this is feasible! I'd expect this to take 10 hours.
 
-+ By Sunday, 11/5: finish semantics (how to account for both methods of specifying note duration, and figure out "states" (chorus, verse 1, verse, bridge, etc)) and parser
++ By Sunday, 11/5: finish semantics (how to account for both methods of specifying note duration, and figure out "states" (chorus, verse 1, verse, bridge, etc)), converting every array in my existing java file to an ArrayList, get started on parser and at least understanding challenges/issues with parser so I can ask for help
 + By Sunday, 11/12: understand what additions I can make, and make changes to semantics and parser
 + By Sunday, 11/19: try to finish the website/external tools? 
 
