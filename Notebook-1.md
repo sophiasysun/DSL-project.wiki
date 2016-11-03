@@ -6,7 +6,7 @@ Link to Matthew's critique: https://github.com/sophiasysun/DSL-project/wiki/Crit
 
 I really appreciate Matthew's comments and personal reflection on the usefulness of my DSL! :) 
 
-**Summary: **
+**Summary:**
 
 *How, specifically, did the feedback help improve the project?*
 + gave me good ideas for features, and how to prioritize the implementation of those features
@@ -67,33 +67,45 @@ Response to Matthew's comment about prioritizing the creation of a minimum viabl
 ## Description
 
 **Design decisions**
-+ a lot of my ideas for design decisions are not seen in the code I'm currently working on
-+ however, I decided to use ArrayLists instead of arrays in my code, as appropriate, because ArrayLists can increase in size whereas arrays require me to declare the size of the array 
-+ I changed the way I printed the string that represents each chord to better account for the fact that the LilyPond input has to account for any possible number of chords, arranged in different sections of the music (chorus, verses, bridge, etc)
-+ I created an ArrayList to store different sections of the song, in the order that the user wants them to appear in the sheet music (verse1, chorus, verse2, chorus, etc). Each section of the song can have any number of chords
++ (a lot of my ideas for design decisions are not seen in the code I'm currently working on)
++ I decided to use ArrayLists instead of arrays in my code, because ArrayLists can increase in size whereas arrays require me to declare the size of the array. This is important for the scalability of my project.
++ I changed the way I print the string that represents each chord. Now, the program can handle any number of sections of chords (the sections being chorus, verses, bridge, etc)
++ I created an ArrayList to store different sections of the song, in the order that the user wants them to appear in the sheet music (verse1, chorus, verse2, chorus, etc). Each section of the song can have any number of chords.
 + I have yet to find an input that breaks my code, but would like to better anticipate possible input errors so that my code can handle them properly.
-+ In my code, I created a HashMap to store the association between the ArrayList<String[]> representing the chords in the section and String name of the section (this is for printing purposes)
-+  the output txt file now includes comments outlining different sections of the song
++ I created a HashMap to store the association between the ArrayList<String[]> representing the chords in a section and the String name of the section (this is for printing purposes).
++ The output txt file now includes comments outlining different sections of the song (verse1, chorus, verse2, chorus, etc).
 
-HOWTO INSERT IMAGE
-
+HOW TO INSERT IMAGE
 
 
 Problems moving forward:
-+ I have to figure out how to translate the concept of Scala case classes to their equivalent in Java. I talked to Professor Ben about this issue in class, and he said that I can just use normal Java classes. 
-+ Assigning names of arrays based on parsed input: I'd like to find a way to parse a String that represents the name of a section of music, and use that name in naming the ArrayList that stores those chords. Professor Ben 
++ Scala case classes: I have to figure out how to translate the concept of Scala case classes to their equivalent in Java. I talked to Professor Ben about this issue in class, and he said that I can just use normal Java classes. 
++ Assigning names of arrays based on parsed input: I'd like to find a way to parse a String that represents the name of a section of music, and use that name in naming the ArrayList that stores those chords. 
++ Block versus declaration: my language design includes the opportunity for the user to specify the occurrence of pre-defined sections of music. For example, if I want the order of the music to be verse1, chorus, verse2, chorus, verse3, my code would look something like this:
+
+verse1 {
+chord
+}
+
+chorus{
+chord
+}
+
+verse2 {
+chord
+}
+
+chorus
+
+verse3 {
+}
 
 
-IR block — has array of chords and has a string assoc with it, that is its name
-name is part of IR 
-declaration
-use 
-error checking phase — program is a collection of declaration or uses
-make sure every use has a declaration
-if that passes, do the translation 
+When "chorus" appears for the second time, the program understands that it should insert the chords that belong to the chorus section, as defined previously. After the program inserts all the chords from chorus, it continues to parse / interpret the chords in verse3. 
 
+Thus, Prof Ben suggested 2 classes for my intermediate representation: a Declaration and a Use. The first time a section appears and is defined, it is a Declaration. Any subsequent reference to that section is a Use. 
 
-
+My task will be to also include an error checking phase; because each input program is a collection of Declaration and/or Uses, I have to make sure that every Use has a previously defined Declaration. If that condition passes, then I can perform the translation. I aim to have a Declaration and Use class by this Sunday! 
 
 
 ## Questions
@@ -102,10 +114,14 @@ if that passes, do the translation
 you need to make, what implementation issue are you trying to solve, or how
 are you evaluating your design and implementation?**
 
+I don't have any pressing design decisions to make, and my implementation issue this week is creating the equivalent of Scala case classes. 
+
 **What questions do you have for your critique partners? How can they best help
 you?**
 
 **How much time did you spend on the project this week? If you're working in a
 team, how did you share the labor?**
+
+
 
 ***
