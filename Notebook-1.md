@@ -66,12 +66,32 @@ Response to Matthew's comment about prioritizing the creation of a minimum viabl
 
 ## Description
 
-**TODO:** Fill in this part with information about your work this week:
-important design decisions, changes to previous decisions, open questions,
-exciting milestones, preliminary results, etc. Feel free to include images
-(e.g., a sketch of the design or a screenshot of a running program), links to
-code, and any other resources that you think will help clearly convey your
-design process.
+**Design decisions**
++ a lot of my ideas for design decisions are not seen in the code I'm currently working on
++ however, I decided to use ArrayLists instead of arrays in my code, as appropriate, because ArrayLists can increase in size whereas arrays require me to declare the size of the array 
++ I changed the way I printed the string that represents each chord to better account for the fact that the LilyPond input has to account for any possible number of chords, arranged in different sections of the music (chorus, verses, bridge, etc)
++ I created an ArrayList to store different sections of the song, in the order that the user wants them to appear in the sheet music (verse1, chorus, verse2, chorus, etc). Each section of the song can have any number of chords
++ I have yet to find an input that breaks my code, but would like to better anticipate possible input errors so that my code can handle them properly.
++ In my code, I created a HashMap to store the association between the ArrayList<String[]> representing the chords in the section and String name of the section (this is for printing purposes)
++  the output txt file now includes comments outlining different sections of the song
+
+
+Problems moving forward:
++ I have to figure out how to translate the concept of Scala case classes to their equivalent in Java. I talked to Professor Ben about this issue in class, and he said that I can just use normal Java classes. 
++ Assigning names of arrays based on parsed input: I'd like to find a way to parse a String that represents the name of a section of music, and use that name in naming the ArrayList that stores those chords. Professor Ben 
+
+
+IR block — has array of chords and has a string assoc with it, that is its name
+name is part of IR 
+declaration
+use 
+error checking phase — program is a collection of declaration or uses
+make sure every use has a declaration
+if that passes, do the translation 
+
+
+
+
 
 ## Questions
 
