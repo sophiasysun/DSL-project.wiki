@@ -75,6 +75,9 @@ Response to Matthew's comment about prioritizing the creation of a minimum viabl
 + In my code, I created a HashMap to store the association between the ArrayList<String[]> representing the chords in the section and String name of the section (this is for printing purposes)
 +  the output txt file now includes comments outlining different sections of the song
 
+HOWTO INSERT IMAGE
+
+
 
 Problems moving forward:
 + I have to figure out how to translate the concept of Scala case classes to their equivalent in Java. I talked to Professor Ben about this issue in class, and he said that I can just use normal Java classes. 
@@ -104,3 +107,5 @@ you?**
 
 **How much time did you spend on the project this week? If you're working in a
 team, how did you share the labor?**
+
+***
