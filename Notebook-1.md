@@ -6,7 +6,8 @@ Link to Matthew's critique: https://github.com/sophiasysun/DSL-project/wiki/Crit
 
 I really appreciate Matthew's comments and personal reflection on the usefulness of my DSL! :) 
 
-Summary: 
+**Summary: **
+
 *How, specifically, did the feedback help improve the project?*
 + gave me good ideas for features, and how to prioritize the implementation of those features
 
@@ -15,14 +16,12 @@ Summary:
 
 *How will you incorporate the feedback into your work? Will you change something about the 
 design, implementation, or evaluation as a result?*
-
 + see my evaluation of the feature suggestions that Matthew offered!
 
 *Did the feedback point out or offer something you hadn't considered? Did it help you make a design decision?*
-
 + see my evaluation of the feature suggestions that Matthew offered!
 
-More thorough response to design notebook prompts:
+**More thorough response to design notebook prompts:**
 
 *How should the user specify duration? If I will eventually offer multiple ways to specify the duration of a chord, which method should I prioritize?*
 
@@ -34,12 +33,12 @@ Response to Matthew's comment about prioritizing the creation of a minimum viabl
 
 + I also agree that prioritization is important, and I would prioritize this method over the other method because this method involves syntax that is easier to parse. (Thanks for helping me figure out a design decision!)  However, I've also figured out how to parse the syntax of the other method, and will definitely try to implement that somewhere down the line. 
 
-* Possible feature: tempo marking?* 
+*Possible feature: tempo marking?* 
 + _"It would also be good to allow the user to write a tempo marking at the top, but that is not important for us right now."_
 
 + This is definitely a great feature (and would be easy to implement!), but not a priority now!
 
-* Allowing the user to define their own chords * 
+*Allowing the user to define their own chords* 
 
 + _"One thing for me is that there are many chords beyond the usual ones people come across. I think it would be interesting if your DSL allowed users to define their own chords and then repeatedly use their definitions if desired."_
 
