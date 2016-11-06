@@ -119,9 +119,11 @@ I don't have any pressing design decisions to make, and my implementation issue 
 **What questions do you have for your critique partners? How can they best help
 you?**
 
+Not at the moment! 
+
 **How much time did you spend on the project this week? If you're working in a
 team, how did you share the labor?**
 
-
+I spent about 8 hours on the project this week! I'm currently working on the parser, and creating classes and objects to handle the parsing. I decided not to use regular expressions, because there really isn't that much recursion or variance in each line of a possible input txt file. I've been running into some bugs, but long story short, my print statements show that I'm iterating through the input txt file correctly. I think I'm having some trouble having the different classes communicate with each other, which is why some information saved in different data structures in different classes.
 
 ***
