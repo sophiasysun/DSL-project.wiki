@@ -137,6 +137,22 @@ Output:
 Give a high-level overview of the implementation decisions you've made, including:
 
 **Your choice of an internal vs. external implementation and how and why you made that choice.**
+My language is a DSL because it meets all the criteria for a DSL:
+
+1. Computer Programming Language: My DSL is executable by a computer.
+
+2. Language Nature: My DSL has a set of syntax that allows its expressions to be composed together. 
+
+3. Limited Expressiveness: My DSL is object-oriented and its functions are limited specifying chords by their name, quality, and inversion. It also only produces output readable by LilyPond.
+
+4. Domain Focus: Again, my DSL is object-oriented and its functions are limited specifying chords by their name, quality, and inversion. It also only produces output readable by LilyPond.
+
+I'm choosing to use an external DSL! I'm designing my DSL using Java, but I don't want my DSL to be inaccessible to anyone who is not familiar with Java syntax and control structures. 
+
 **Your choice of a host language and how and why you made that choice.**
+
+I chose Java because I'm most familiar with it. Also, although there are limitations to Java's parsing abilities, I changed my DSL a bit to increase the language design portion and lessen the systems design portion. This will allow greater flexibility for the user in expressing the types of chords he/she would like to create. Also, parsing the DSL won't be that difficult, and from what I've implemented so far, Java can handle it perfectly (my original plan was to code everything in Java first, to see if it's generally feasible in a language I understand, and then to switch over to Scala if necessary).
+
 **Any significant syntax design decisions you've made and the reasons for those decisions.**
+
 **An overview of the architecture of your system.**
