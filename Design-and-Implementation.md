@@ -155,4 +155,10 @@ I chose Java because I'm most familiar with it. Also, although there are limitat
 
 **Any significant syntax design decisions you've made and the reasons for those decisions.**
 
++ first line specifies the basic structure of the music, such as clef, key signature, time signature. it's easiest to parse this information when I know I can expect it to be at the top of the txt file.
++ When declaring a new section, the section name is followed by an open bracket, and then chords at every subsequent line. After the last chord, the following line of the input file is a closing bracket. 
++ When referencing an already-declared section, the user only needs to mention the name of the section on its own line (no brackets!). I figured that this was the least-syntax-heavy way to express these two actions, and it's also easy for parsing
++ For each chord, the user specifies key quality comma inversion (either note name or int) comma duration.
+Or, if there is no inversion, the user can specify key quality comma duration. This is easiest for me to parse (when I see an int, I can tell if the user means for it to be an inversion or duration), and I think the commas separate the information needed to specify one chord. 
+
 **An overview of the architecture of your system.**
