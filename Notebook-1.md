@@ -124,6 +124,28 @@ Not at the moment!
 **How much time did you spend on the project this week? If you're working in a
 team, how did you share the labor?**
 
-I spent about 8 hours on the project this week! I'm currently working on the parser, and creating classes and objects to handle the parsing. I decided not to use regular expressions, because there really isn't that much recursion or variance in each line of a possible input txt file. I've been running into some bugs, but long story short, my print statements show that I'm iterating through the input txt file correctly. I think I'm having some trouble having the different classes communicate with each other, which is why some information saved in different data structures in different classes.
+I spent about 12 hours on the project this week! I'm currently working on the parser, and creating classes and objects to handle the parsing. I decided not to use regular expressions, because there really isn't that much recursion or variance in each line of a possible input txt file. I've been running into some bugs, but long story short, my print statements show that I'm iterating through the input txt file correctly. I think I'm having some trouble with pointers and the different ways information is accumulated in data structures and passed around to other data structures.
+
+I also simplified a lot of my code and made it more readable and extensible!
+
+
+EDIT:
+
+I finally got the parser to work, kind of! My issue was with the way I was cloning objects and creating new objects.
+
+When I am creating a verse object, I have to keep track of the chords that are currently in that verse, and when I reach the end of that verse, I create a new Verse object and give it the name of the verse as well as the list of chords that have been accumulating. I then add the verse to the song. 
+
+Before I made the change, (long story short) there were a lot of strange issues with the way I was clearing and resetting data for every new iteration of a verse. The song would have each verse that I added, but only the name of the verse, and not the chords of that verse. I realized that there was an issue with how I was creating verses, because of an issue with pointers.
+
+Code that didn't work: 
+> Verse v = new Verse (currSectionName, currSectionChords);
+
+^ Here, only the currSectionName would be updated; because I clear currSectionChords after a verse is finished being created, I think that this verse object still points to the cleared currSectionChords, so my print statements told me that every verse object had only a name, but no chords associated with it.
+
+New code!!
+> String verseName = new String(currSectionName);
+> ArrayList<String []> verseChords = new ArrayList<String[]> (currSectionChords);
+> Verse v = new Verse (verseName, verseChords);
+					
 
 ***
