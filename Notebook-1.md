@@ -144,7 +144,9 @@ Code that didn't work:
 
 New code!!
 > String verseName = new String(currSectionName);
+
 > ArrayList<String []> verseChords = new ArrayList<String[]> (currSectionChords);
+
 > Verse v = new Verse (verseName, verseChords);
 					
 
