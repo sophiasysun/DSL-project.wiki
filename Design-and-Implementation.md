@@ -162,3 +162,17 @@ I chose Java because I'm most familiar with it. Also, although there are limitat
 Or, if there is no inversion, the user can specify key quality comma duration. This is easiest for me to parse (when I see an int, I can tell if the user means for it to be an inversion or duration), and I think the commas separate the information needed to specify one chord. 
 
 **An overview of the architecture of your system.**
+
+The parser class reads a txt file, line by line, ignoring the blank lines. There are 4 types of lines it can see:
++ beginning of a verse (line consists of verse name and { )
++ chord
++ end of a verse (just a } )
++ referencing a verse that was also ready declared
+
+This is how the parser works:
++ When we reach a line with { , then you know you are starting a new verse and the next lines will consist of chords
++ Parse each line that describes a chord, and add that chord into an array of chords for the current verse 
++ When you each a line with a }, you have reached the end of a verse. Create a new verse object with the name of the section and the array of chords you have been accumulating for that section. Add that verse to the array of verses that represents the song.
++ If you are not in a verse, and you reach a line that does not have {, you're referencing a verse that was already declared. Get the chords associated with that verse and create a new verse object with the name of the referenced verse and its respective chords. Add this new verse object into the song array. 
+
+Then, my Note Producer class goes through all the chords in all the verses, and uses a lot of arrays and hashmaps to translate all the chords into strings that LilyPond can read! 
