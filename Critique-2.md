@@ -1,3 +1,13 @@
-Critique by: _replace with your name_
+Critique by: Daniel Zhang
 
-_replace with critique_
+Great work on you project so far, you've made lots of progress since last week.  I'm looking forward to seeing your incremental results.  You seem to be on the right track, so I don't have too much to say.
+
+One thing that would be useful from an outside perspective is an ideal grammar.  That would give me a concrete sense of what you will allow users to say, so that it is evident your parser is doing exactly what you expect it should.  Also, it might help you with your intermediate representation, because there is usually a pretty direct relationship between the grammar and the abstract and case classes that you should create.
+
+I also noticed that you started working on your parser--it looks good so far.  I think it might be more readable if you break up the parser into different helper functions, each in charge of parsing a different part of the grammar and returning the appropriate abstract syntax (if this is possible).  I imagine a function like `parse_program`, which calls `parse_verse` or `parse_chorus`, which call `parse_chord`, etc.  I think this will make easier to extend your grammar or make changes, if you choose to do so.  You also can use an existing Java parser tool.  (I found one called [JavaCC](https://javacc.java.net/), which seems pretty good, though it might be more than you need).
+
+If you have time, one other possibility you have for your language is allowing users to transpose sheet music.  This functionality seems like it would be very useful for your domain: people who want to play and maybe sing along to sheet music but don't have a music theory background.  They would be able to find tabs online feed it into you program, and change the key until it is one they can match.  Also, this doesn't seem like it would take too long to implement.  On the other hand, it won't make your language as "domain specific," so it's up to you if you think this is a good idea.
+
+One last suggestion is to write tests.  I too have been more excited about implementing the language and have somewhat neglected testing, but I think it may save you time in the future.  Perhaps you could have parser tests, which ensure that you program is parsing the text into the proper abstract syntax.  Then, you can include compiler tests which make sure that you are outputting the expected LilyPond code.  This way, if you add to your grammar you can ensure that you don't break any of the existing tests.  The only testing framework in Java I'm familiar with is JUnit, but it worked pretty well.
+
+Let me know if you want any more specifics, and good luck with your language! -Daniel
