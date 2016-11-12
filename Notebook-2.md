@@ -23,8 +23,9 @@ design process.
 + I got my parse + NoteProducer class to work!! I was really frustrated for the longest time because I knew that my Parser was working correctly (I used a lot of print statements to make sure). However, there seemed to be some miscommunication between what I parsed and what my NoteProducer was reading in as input. I was really confused about why I was getting a lot of null pointers, especially because I knew my Parser was working correctly and because I knew that NoteProducer was working correctly according to my previous iteration of NoteProducer (for which I directly provided input, and did not ask it to read input from the output of a Parser class). Long story short, I used a lot of print statements and realized that my problem was using == instead of .equals() for strings. To be honest, I'm a little confused about why this is the case, because == seemed to work fine in the old version of NoteProducer...
 + Right now, the user has to type in the exact correct syntax or else my parser cannot handle it. I want to decide if I want the input syntax to be strict, or to allow some sort of short hand. For example, "M" often replaces "major" and "m" often replaces "minor" in music theory short hand. 
 + In addition, "M7" often replaces "Major 7", "m7" often replaces "minor 7", "d7" often replaces "diminished 7". 
-+ I'm also thinking of replacing something like "a sharp" with "a#" and "a flat" with "ab" so users can be more concise in their expression. 
 + ^ I spent a few minutes adding these translations into my Parser class.
++ I'm also thinking of replacing something like "a sharp" with "a#" and "a flat" with "ab" so users can be more concise in their expression. 
++ ^ Something about my string manipulation is off. Will ask for help about this later.
 + I also want to allow the user to specify chords for which there is an additional note that is added on to the basic chord structure. I could either have the user define their own chords, or incorporate the option to add an additional note (the 2nd, for example), into the input syntax. **This is something I'd like to get feedback on!!**
 + I also want to eventually incorporate suspension chords.   
 
@@ -37,5 +38,9 @@ are you evaluating your design and implementation?**
 **What questions do you have for your critique partners? How can they best help
 you?**
 
++ I want to allow the user to specify chords for which there is an additional note that is added on to the basic chord structure. I could either have the user define their own chords, or incorporate the option to add an additional note (the 2nd, for example), into the input syntax. 
++ If I provide the user with the option to define their own chords, how should that look? What would be the most intuitive way to express this?
+
 **How much time did you spend on the project this week? If you're working in a
 team, how did you share the labor?**
++ I worked about 5 hours on this.
