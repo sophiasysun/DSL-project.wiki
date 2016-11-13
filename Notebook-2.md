@@ -2,13 +2,30 @@
 
 ## Last week's critique
 
-**TODO:** Fill in this part with a summary and reflection on the critque you
-received for last week's work. Answer questions such as:  How, specifically, did
-the feedback help improve the project? Did the feedback point out or offer
-something you hadn't considered? Did it help you make a design decision? Was it 
-helpful in addressing the most pressing issues in your project? How will you
-incorporate the feedback into your work? Will you change something about the 
-design, implementation, or evaluation as a result?
+How, specifically, did the feedback help improve the project? 
++ I really appreciated the following feedback from Daniel: "I also noticed that you started working on your parser--it looks good so far. I think it might be more readable if you break up the parser into different helper functions, each in charge of parsing a different part of the grammar and returning the appropriate abstract syntax (if this is possible). I imagine a function like parse_program, which calls parse_verse or parse_chorus, which call parse_chord, etc. I think this will make easier to extend your grammar or make changes, if you choose to do so."
++ I followed his advice, and wrote 3 helper functions:
+
+> parseRoot(String s) 
+
+> parseQuality(String s) 
+
+> parseInversion(String s) 
+
+Did the feedback point out or offer something you hadn't considered? 
++ I hadn't considered the best way to organize the code for my parser. 
+
+Did it help you make a design decision? 
++ Daniel also suggested the following: "If you have time, one other possibility you have for your language is allowing users to transpose sheet music. This functionality seems like it would be very useful for your domain: people who want to play and maybe sing along to sheet music but don't have a music theory background. They would be able to find tabs online feed it into you program, and change the key until it is one they can match. Also, this doesn't seem like it would take too long to implement. On the other hand, it won't make your language as "domain specific," so it's up to you if you think this is a good idea." 
++ I think this a really cool idea!!! And it's definitely feasible. Assume the original chord sheet says that the music will be in G Major, and the user wants it in A Major. Because the original chord sheet is in G Major, all the chords are chords that work with the G Major key signature. For example, the chord D Major now needs to be the chord E Major. What I will do is calculate the number of half steps between the original and new key signature, call it "offset", and add the offset to each note in a chord. This involves altering the Parser class to allow the user to specify 1) only the key signature of the song, or 2) the original and new key signatures of the song. 
++ Here is an example of the input file and the output LilyPond syntax.
+
+Was it helpful in addressing the most pressing issues in your project? 
+
+How will you incorporate the feedback into your work? 
+
+Will you change something about the design, implementation, or evaluation as a result?
+ 
 
 ## Description
 
@@ -18,7 +35,6 @@ exciting milestones, preliminary results, etc. Feel free to include images
 (e.g., a sketch of the design or a screenshot of a running program), links to
 code, and any other resources that you think will help clearly convey your
 design process.
-
 
 + I got my parse + NoteProducer class to work!! I was really frustrated for the longest time because I knew that my Parser was working correctly (I used a lot of print statements to make sure). However, there seemed to be some miscommunication between what I parsed and what my NoteProducer was reading in as input. I was really confused about why I was getting a lot of null pointers, especially because I knew my Parser was working correctly and because I knew that NoteProducer was working correctly according to my previous iteration of NoteProducer (for which I directly provided input, and did not ask it to read input from the output of a Parser class). Long story short, I used a lot of print statements and realized that my problem was using == instead of .equals() for strings. To be honest, I'm a little confused about why this is the case, because == seemed to work fine in the old version of NoteProducer...
 + Right now, the user has to type in the exact correct syntax or else my parser cannot handle it. I want to decide if I want the input syntax to be strict, or to allow some sort of short hand. For example, "M" often replaces "major" and "m" often replaces "minor" in music theory short hand. 
