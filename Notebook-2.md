@@ -24,17 +24,25 @@ treble, c major, 3 4
 Verse 1 {
 
 c M, e, 4
+
 c major, g, 4
+
 c m, c, 4 
+
 }
 
 Verse 2 {
+
 f major, 4
+
 }
 
 Verse 3 {
+
 g major, c, 8
+
 }
+
 + One problem that I'm facing is that I want to represent a transposition from c major to d major in this way:
 
 > treble, c major -> d major, 3 4 
