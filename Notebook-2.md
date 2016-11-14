@@ -72,6 +72,7 @@ design process.
 + I'm also thinking of replacing something like "a sharp" with "a#" and "a flat" with "ab" so users can be more concise in their expression. 
 + ^ Something about my string manipulation is off. Will ask for help about this later.
 + Something I incorporated this week is allowing my user to specify "comments" in the DSL. Comments must have their own line, and each comment must begin with "//". However, this also doesn't quite work, and I'm not sure why...will ask for help! 
++ This week, I was able to get the offset from the transposition to work in the NoteProducer class, given a predetermined offset value, but I am having trouble parsing the header string, with the ->, that allows me to generate the correct offset value which I then pass from the Parser class to the constructor of the NoteProducer class.
 + I also want to allow the user to specify chords for which there is an additional note that is added on to the basic chord structure. I could either have the user define their own chords, or incorporate the option to add an additional note (the 2nd, for example), into the input syntax. **This is something I'd like to get feedback on!!**
 + I also want to eventually incorporate suspension chords. 
   
