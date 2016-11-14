@@ -85,4 +85,4 @@ you?**
 
 **How much time did you spend on the project this week? If you're working in a
 team, how did you share the labor?**
-+ I worked about 6 hours on this.
++ I worked about 7.5 hours on this.
