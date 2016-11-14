@@ -44,12 +44,6 @@ g major, c, 8
 
 }
 
-+ One problem that I'm facing is that I want to represent a transposition from c major to d major in this way:
-
-> treble, c major -> d major, 3 4 
-
-+ However, I keep getting this error: "Exception in thread "main" java.lang.NumberFormatException: For input string: "->" " and I really don't know what to do...
-
 Was it helpful in addressing the most pressing issues in your project? 
 + It was helpful for providing me with another cool feature to implement!!
 
@@ -72,7 +66,7 @@ design process.
 + I'm also thinking of replacing something like "a sharp" with "a#" and "a flat" with "ab" so users can be more concise in their expression. 
 + ^ Something about my string manipulation is off. Will ask for help about this later.
 + Something I incorporated this week is allowing my user to specify "comments" in the DSL. Comments must have their own line, and each comment must begin with "//". 
-+ This week, I was able to get the offset from the transposition to work in the NoteProducer class, given a predetermined offset value, but I am having trouble parsing the header string, with the ->, that allows me to generate the correct offset value which I then pass from the Parser class to the constructor of the NoteProducer class.
++ This week, I was able to get the offset from the transposition to work in the NoteProducer class!! 
 + I also want to allow the user to specify chords for which there is an additional note that is added on to the basic chord structure. I could either have the user define their own chords, or incorporate the option to add an additional note (the 2nd, for example), into the input syntax. **This is something I'd like to get feedback on!!**
 + I also want to eventually incorporate suspension chords. 
   
