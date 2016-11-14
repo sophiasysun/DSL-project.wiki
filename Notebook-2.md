@@ -71,7 +71,7 @@ design process.
 + ^ I spent a few minutes adding these translations into my Parser class.
 + I'm also thinking of replacing something like "a sharp" with "a#" and "a flat" with "ab" so users can be more concise in their expression. 
 + ^ Something about my string manipulation is off. Will ask for help about this later.
-+ Something I incorporated this week is allowing my user to specify "comments" in the DSL. Comments must have their own line, and each comment must begin with "//". However, this also doesn't quite work, and I'm not sure why...will ask for help! 
++ Something I incorporated this week is allowing my user to specify "comments" in the DSL. Comments must have their own line, and each comment must begin with "//". 
 + This week, I was able to get the offset from the transposition to work in the NoteProducer class, given a predetermined offset value, but I am having trouble parsing the header string, with the ->, that allows me to generate the correct offset value which I then pass from the Parser class to the constructor of the NoteProducer class.
 + I also want to allow the user to specify chords for which there is an additional note that is added on to the basic chord structure. I could either have the user define their own chords, or incorporate the option to add an additional note (the 2nd, for example), into the input syntax. **This is something I'd like to get feedback on!!**
 + I also want to eventually incorporate suspension chords. 
@@ -81,7 +81,7 @@ design process.
 **What is the most pressing issue for your project? What design decision do
 you need to make, what implementation issue are you trying to solve, or how
 are you evaluating your design and implementation?**
-+ In regards to implementation, I'm somehow having trouble replacing "#" in a string with "sharp". It's really strange, because this is a very simple thing to solve, and I've used a lot of print statements throughout my program, but can't seem to get it to work. Also, I am currently skipping over blank lines in the input txt file, and also want to skip over lines that begin with "//" so that users of my DSL can represent a comment with a line that begins with "//" -- however, I'm also having trouble with this. I am also not very familiar with passing information between classes, something that I'll get help with on Monday.
++ In regards to implementation, I'm somehow having trouble replacing "#" in a string with "sharp". It's really strange, because this is a very simple thing to solve, and I've used a lot of print statements throughout my program, but can't seem to get it to work. I am also not very familiar with passing information between classes, something that I'll get help with on Monday.
 
 **What questions do you have for your critique partners? How can they best help
 you?**
