@@ -19,6 +19,7 @@ Did it help you make a design decision?
 + Daniel also suggested the following: "If you have time, one other possibility you have for your language is allowing users to transpose sheet music. This functionality seems like it would be very useful for your domain: people who want to play and maybe sing along to sheet music but don't have a music theory background. They would be able to find tabs online feed it into you program, and change the key until it is one they can match. Also, this doesn't seem like it would take too long to implement. On the other hand, it won't make your language as "domain specific," so it's up to you if you think this is a good idea." 
 + I think this a really cool idea!!! And it's definitely feasible. Assume the original chord sheet says that the music will be in G Major, and the user wants it in A Major. Because the original chord sheet is in G Major, all the chords are chords that work with the G Major key signature. For example, the chord D Major now needs to be the chord E Major. What I will do is calculate the number of half steps between the original and new key signature, call it "offset", and add the offset to each note in a chord. This involves altering the Parser class to allow the user to specify 1) only the key signature of the song, or 2) the original and new key signatures of the song. 
 + Here is an example of the input file and the output LilyPond syntax.
+
 treble, c major, 3 4 
 
 Verse 1 {
@@ -85,8 +86,7 @@ are you evaluating your design and implementation?**
 you?**
 + At this point, I just have a some issues with Java, some bugs I need to figure out for myself. :) 
 + I'd like to know what my critique partners think about the way I represent transposing from one key to another!
-+ I want to allow the user to specify chords for which there is an additional note that is added on to the basic chord structure. I could either have the user define their own chords, or incorporate the option to add an additional note (the 2nd, for example), into the input syntax. 
-+ If I provide the user with the option to define their own chords, how should that look? What would be the most intuitive way to express this?
++ I want to allow the user to specify chords for which there is an additional note that is added on to the basic chord structure. I could either have the user define their own chords, or incorporate the option to add an additional note (the 2nd, for example), into the input syntax. If I provide the user with the option to define their own chords, how should that look? What would be the most intuitive way to express this?
 
 **How much time did you spend on the project this week? If you're working in a
 team, how did you share the labor?**
