@@ -19,6 +19,14 @@ exciting milestones, preliminary results, etc. Feel free to include images
 code, and any other resources that you think will help clearly convey your
 design process.
 
++ During class, my critique group tried out my DSL! We learned that there are random errors for certain chords that are specified, so I'm going to 
++ During class on Monday, I made some changes, and now my DSL can parse reference_verse instead of just declare_verse. declare_verse are blocks of code in the DSL where the user declares a new verse of a song by designating its name, followed by {, followed by a list of chords, followed by } to close that declaration. reference_verse are verses that have already been declared, but appear in the text file because the user wants to insert that section of music again without having to specify all the chords that are in that verse. 
++ My next tasks are to be able to parse strings to replace "#" in strings with "sharps" and "b" with "flats".
++ My critique group also asked about how they could specify dotted notes. I'll do some research on LilyPond and figure that out. 
++ My critique group also asked about how the user could specify the octave of a piece. We played around with LilyPond and figured out how to do it in their input syntax, and I will add that as another parameter for the user to be able to specify (and I'll choose a default octave if it's not specified by the user). 
+
+
+
 ## Questions
 
 **What is the most pressing issue for your project? What design decision do
