@@ -13,7 +13,7 @@ design, implementation, or evaluation as a result?
 
 >Your idea of transpositions is really nice. It is intuitive to specify the root key and then specify the designated key. As another idea, maybe you can specify a specific interval to increase or decrease. 
 
-+ I think he's entirely correct -- this design change would allow for flexibility for the user; some find it easier to specify the original and new keys, and others find it easier to specify the interval to change the key. Parsing the original/new keys is actually more difficult than parsing the interval to change the key, especially given the way I designed the parsing and interpretation of the relationship between the original and new keys. The challenge now is: what would be the most intuitive way for the user to express wanting to move the key up / down a certain number of half steps? The first options I considered were the following (I want the syntax to be simple, intuitive, and as similar/analogous as possible to the syntax for specifying an original and new key). **I would really appreciate feedback regarding this design decision!!**
++ I think he's entirely correct -- this design change would allow for flexibility for the user; some find it easier to specify the original and new keys, and others find it easier to specify the interval to change the key. Parsing the original/new keys is actually more difficult than parsing the interval to change the key, especially given the way I designed the parsing and interpretation of the relationship between the original and new keys. The challenge now is: what would be the most intuitive way for the user to express wanting to move the key up / down a certain number of half steps? The first options I considered were the following (I want the syntax to be simple, intuitive, and as similar/analogous as possible to the syntax for specifying an original and new key). **I would really appreciate feedback regarding this design decision!** (Daniel says he likes 3rd and 4th options.)
 
 For comparison, this is how I currently have the user specifying the original/new keys: 
 > bass'', c major -> d major, 3 4 
@@ -28,7 +28,9 @@ Ideas for specifying the new key as a number of half steps above/below the origi
 
 > bass'', c major -> down 2, 3 4 
 
+> bass'', c major -> > 2, 3 4 
 
+> bass'', c major -> < 2, 3 4 
 
 
 ## Description
