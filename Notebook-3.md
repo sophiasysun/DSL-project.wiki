@@ -2,13 +2,34 @@
 
 ## Last week's critique
 
-**TODO:** Fill in this part with a summary and reflection on the critque you
+**TODO:** Fill in this part with a summary and reflection on the critique you
 received for last week's work. Answer questions such as:  How, specifically, did
 the feedback help improve the project? Did the feedback point out or offer
 something you hadn't considered? Did it help you make a design decision? Was it 
 helpful in addressing the most pressing issues in your project? How will you
 incorporate the feedback into your work? Will you change something about the 
 design, implementation, or evaluation as a result?
++ I really like this piece of feedback from Matthew! 
+
+>Your idea of transpositions is really nice. It is intuitive to specify the root key and then specify the designated key. As another idea, maybe you can specify a specific interval to increase or decrease. 
+
++ I think he's entirely correct -- this design change would allow for flexibility for the user; some find it easier to specify the original and new keys, and others find it easier to specify the interval to change the key. Parsing the original/new keys is actually more difficult than parsing the interval to change the key, especially given the way I designed the parsing and interpretation of the relationship between the original and new keys. The challenge now is: what would be the most intuitive way for the user to express wanting to move the key up / down a certain number of half steps? The first options I considered were the following (I want the syntax to be simple, intuitive, and as similar/analogous as possible to the syntax for specifying an original and new key). **I would really appreciate feedback regarding this design decision!!**
+
+For comparison, this is how I currently have the user specifying the original/new keys: 
+> bass'', c major -> d major, 3 4 
+
+Ideas for specifying the new key as a number of half steps above/below the original key:
+
+> bass'', c major -> ^ 2, 3 4 
+
+> bass'', c major -> v 2, 3 4 
+
+> bass'', c major -> up 2, 3 4 
+
+> bass'', c major -> down 2, 3 4 
+
+
+
 
 ## Description
 
@@ -25,6 +46,7 @@ design process.
 + My critique group also asked about how they could specify dotted notes. I'll do some research on LilyPond and figure that out. 
 + My critique group also asked about how the user could specify the octave of a piece. We played around with LilyPond and figured out how to do it in their input syntax, and I will add that as another parameter for the user to be able to specify (and I'll choose a default octave if it's not specified by the user). This now works for any number of octaves, and for both treble and bass clef!
 + I cleaned up my code, adding new classes to de-clutter the NoteProducer class.
+
 
 
 
