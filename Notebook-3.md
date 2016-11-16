@@ -33,6 +33,9 @@ Ideas for specifying the new key as a number of half steps above/below the origi
 > bass'', c major -> < 2, 3 4 
 
 
+
++ I also appreciate Matthew's comment about declaring chords. I think I'd like the user to be able to specify a new chord at any point of the song, and be able to reference it by name in any verse of the song. Matthew suggested surrounding the notes with { }, but since the chords in each verse are surrounded by {}, I think it would be easier for my parser, and more intuitive for the user, if I surrounded the notes in the chord with () instead. For example, the user could specify "C9 = (C E G B D)" and be able to use it later. I'm faced with another a design decision now: should the user have to specify C9_1 for (E G B D C), which is the 1st inversion of C9? Or, instead of having to declare an entirely new chord, should I give the user an option to specify the inversion of the chord, like I do with every other chord they can specify? I'm leaning towards the latter, for simplicity. **Daniel, what do you think?**
+
 ## Description
 
 **TODO:** Fill in this part with information about your work this week:
