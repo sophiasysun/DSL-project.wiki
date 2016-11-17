@@ -32,9 +32,7 @@ Ideas for specifying the new key as a number of half steps above/below the origi
 
 > bass'', c major -> < 2, 3 4 
 
-
-
-+ I also appreciate Matthew's comment about declaring chords. I think I'd like the user to be able to specify a new chord at any point of the song, and be able to reference it by name in any verse of the song. Matthew suggested surrounding the notes with { }, but since the chords in each verse are surrounded by {}, I think it would be easier for my parser, and more intuitive for the user, if I surrounded the notes in the chord with () instead. For example, the user could specify "C9 = (C E G B D)" and be able to use it later. I'm faced with another a design decision now: should the user have to specify C9_1 for (E G B D C), which is the 1st inversion of C9? Or, instead of having to declare an entirely new chord, should I give the user an option to specify the inversion of the chord, like I do with every other chord they can specify? I'm leaning towards the latter, for simplicity. **Daniel, what do you think?**
++ I also appreciate Matthew's comment about declaring chords. I think I'd like the user to be able to specify a new chord at any point of the song, and be able to reference it by name in any verse of the song. Matthew suggested surrounding the notes with { }, but since the chords in each verse are surrounded by {}, I think it would be easier for my parser, and more intuitive for the user, if I surrounded the notes in the chord with () instead. For example, the user could specify ```C9 = (C E G B D)``` and be able to use it later. I'm faced with another a design decision now: should the user have to specify ```C9_1``` for ```(E G B D C)```, which is the 1st inversion of ```C9```? Or, instead of having to declare an entirely new chord, should I give the user an option to specify the inversion of the chord, like I do with every other chord they can specify? I'm leaning towards the latter, for simplicity. **Daniel, what do you think?**
 
 ## Description
 
@@ -46,29 +44,27 @@ code, and any other resources that you think will help clearly convey your
 design process.
 
 + During class, my critique group tried out my DSL! We learned that there are random errors for certain chords that are specified, so I'm going to 
-+ During class on Monday, I made some changes, and now my DSL can parse reference_verse instead of just declare_verse. declare_verse are blocks of code in the DSL where the user declares a new verse of a song by designating its name, followed by {, followed by a list of chords, followed by } to close that declaration. reference_verse are verses that have already been declared, but appear in the text file because the user wants to insert that section of music again without having to specify all the chords that are in that verse. 
-+ My next tasks are to be able to parse strings to replace "#" in strings with "sharps" and "b" with "flats".
++ During class on Monday, I made some changes, and now my DSL can parse ```reference_verse``` instead of just ```declare_verse```. ```declare_verse``` are blocks of code in the DSL where the user declares a new verse of a song by designating its name, followed by ```{```, followed by a list of chords, followed by ```}``` to close that declaration. ```reference_verse``` are verses that have already been declared, but appear in the text file because the user wants to insert that section of music again without having to specify all the chords that are in that verse. 
++ My next tasks are to be able to parse strings to replace ```#``` in strings with ```sharps``` and ```b``` with ```flats```.
 + My critique group also asked about how they could specify dotted notes. I'll do some research on LilyPond and figure that out. 
 + My critique group also asked about how the user could specify the octave of a piece. We played around with LilyPond and figured out how to do it in their input syntax, and I will add that as another parameter for the user to be able to specify (and I'll choose a default octave if it's not specified by the user). This now works for any number of octaves, and for both treble and bass clef!
-+ I cleaned up my code, adding new classes to de-clutter the NoteProducer class.
++ I cleaned up my code, adding new classes to de-clutter the ```NoteProducer``` class.
 + I added a functionality -- the ability to specify/declare and reference custom chords! These are chords that are declared inside any verse, and once they are declared, the user can call them, by their name, in any other verse. As of now, I've written my code so that it can handle multi-word Verse/Section names and multi-word custom chord names.
-
 
 
 ** I'd like to describe some of the syntax options of my language!
 ![](http://imgur.com/a/pXotc)
 
 1. Lines 1-3 describe the different elements a user can specify in the header. 
-..* Basic: clef, root quality, timeSignatureNumBeats timeSignatureType
-..* The user can specify the octave (' for one octave above the default, , (comma) for one octave below the default)
-..* The user can specify transposition in 2 ways. The user can specify the old and new key signature using ```oldRoot oldQuality -> newRoot newQuality.``` Or, the user can specify the number of half steps to move from the original key signature using oldRoot oldQuality -> (up|down) int .
+..* Basic: ```clef```, ```root``` ```quality```, ```timeSignatureNumBeats``` ```timeSignatureType```
+..* The user can specify the octave: ```'``` for one octave above the default, ```,``` for one octave below the default.
+..* The user can specify transposition in 2 ways. The user can specify the old and new key signature using ```oldRoot oldQuality -> newRoot newQuality.``` Or, the user can specify the number of half steps to move from the original key signature using ```oldRoot oldQuality -> (up|down) int```.
 
 2. Section names
-..* Each time the user specifies a section of chords, the user must give it a name (for example, Verse 1, Section2, Chorus, etc). Once a section is *declared*, it can be *referenced* later, by name, and the song will append all the chords in that section of music without the user having to specify all the chords in that section again. Sections cannot be embedded within each other, though.
+..* Each time the user specifies a section of chords, the user must give it a name (for example, ```Verse 1```, ```Section2```, ```Chorus```, etc). Once a section is *declared*, it can be *referenced* later, by name, and the song will append all the chords in that section of music without the user having to specify all the chords in that section again. Sections cannot be embedded within each other, though.
 
 3. Custom chords
-..* The 
-
+..* The user can also specify custom chords, using ```name_of_chord = (list_of_notes, optional_inversion, duration)```. One defined/declared/created, the chord can be referenced and used in any later section of the music.
 
 
 
