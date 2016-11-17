@@ -69,7 +69,7 @@ design process.
 
 And here is an example of the input txt file, and corresponding output txt file that I upload to LilyBin to produce the sheet music!!
 
-![](http://imgur.com/a/tWX5n)
+[(http://imgur.com/a/tWX5n)]
 ![](http://imgur.com/a/RMKMq)
 
 
