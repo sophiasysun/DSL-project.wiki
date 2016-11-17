@@ -67,6 +67,10 @@ design process.
 + The user can also specify custom chords, using ```name_of_chord = (list_of_notes, optional_inversion, duration)```. One defined/declared/created, the chord can be referenced and used in any later section of the music.
 
 
+And here is an example of the input txt file, and corresponding output txt file that I upload to LilyBin to produce the sheet music!!
+
+![](http://imgur.com/a/tWX5n)
+![](http://imgur.com/a/RMKMq)
 
 
 ## Questions
