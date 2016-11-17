@@ -51,7 +51,7 @@ design process.
 + My critique group also asked about how they could specify dotted notes. I'll do some research on LilyPond and figure that out. 
 + My critique group also asked about how the user could specify the octave of a piece. We played around with LilyPond and figured out how to do it in their input syntax, and I will add that as another parameter for the user to be able to specify (and I'll choose a default octave if it's not specified by the user). This now works for any number of octaves, and for both treble and bass clef!
 + I cleaned up my code, adding new classes to de-clutter the NoteProducer class.
-+ I added a functionality -- the ability to specify/declare and reference custom chords! These are chords that are declared inside any verse, and once they are declared, the user can call them, by their name, in any other verse.
++ I added a functionality -- the ability to specify/declare and reference custom chords! These are chords that are declared inside any verse, and once they are declared, the user can call them, by their name, in any other verse. As of now, I've written my code so that it can handle multi-word Verse/Section names and multi-word custom chord names.
 
 
 
