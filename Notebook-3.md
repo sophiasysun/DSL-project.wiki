@@ -56,15 +56,15 @@ design process.
 ![](http://imgur.com/a/pXotc)
 
 1. Lines 1-3 describe the different elements a user can specify in the header. 
-..* Basic: ```clef```, ```root``` ```quality```, ```timeSignatureNumBeats``` ```timeSignatureType```
-..* The user can specify the octave: ```'``` for one octave above the default, ```,``` for one octave below the default.
-..* The user can specify transposition in 2 ways. The user can specify the old and new key signature using ```oldRoot oldQuality -> newRoot newQuality.``` Or, the user can specify the number of half steps to move from the original key signature using ```oldRoot oldQuality -> (up|down) int```.
++ Basic: ```clef```, ```root``` ```quality```, ```timeSignatureNumBeats``` ```timeSignatureType```
++ The user can specify the octave: ```'``` for one octave above the default, ```,``` for one octave below the default.
++ The user can specify transposition in 2 ways. The user can specify the old and new key signature using ```oldRoot oldQuality -> newRoot newQuality.``` Or, the user can specify the number of half steps to move from the original key signature using ```oldRoot oldQuality -> (up|down) int```.
 
 2. Section names
-..* Each time the user specifies a section of chords, the user must give it a name (for example, ```Verse 1```, ```Section2```, ```Chorus```, etc). Once a section is *declared*, it can be *referenced* later, by name, and the song will append all the chords in that section of music without the user having to specify all the chords in that section again. Sections cannot be embedded within each other, though.
++ Each time the user specifies a section of chords, the user must give it a name (for example, ```Verse 1```, ```Section2```, ```Chorus```, etc). Once a section is *declared*, it can be *referenced* later, by name, and the song will append all the chords in that section of music without the user having to specify all the chords in that section again. Sections cannot be embedded within each other, though.
 
 3. Custom chords
-..* The user can also specify custom chords, using ```name_of_chord = (list_of_notes, optional_inversion, duration)```. One defined/declared/created, the chord can be referenced and used in any later section of the music.
++ The user can also specify custom chords, using ```name_of_chord = (list_of_notes, optional_inversion, duration)```. One defined/declared/created, the chord can be referenced and used in any later section of the music.
 
 
 
