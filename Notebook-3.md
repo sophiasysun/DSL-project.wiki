@@ -72,6 +72,8 @@ And here is an example of the input txt file, and corresponding output txt file 
 [(http://imgur.com/a/tWX5n)]
 ![](http://imgur.com/a/RMKMq)
 
+![](https://i.imgur.com/Q9FDybP.png)
+
 
 ## Questions
 
