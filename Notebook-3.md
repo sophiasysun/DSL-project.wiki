@@ -69,12 +69,7 @@ design process.
 
 And here is an example of the input txt file, and corresponding output txt file that I upload to LilyBin to produce the sheet music!!
 
-[(http://imgur.com/a/tWX5n)]
-
-![](http://imgur.com/a/RMKMq)
-
-![](http://i.imgur.com/RMKMq.png)
-
+![](http://i.imgur.com/OktjnVL.png)
 
 ![](https://i.imgur.com/Q9FDybP.png)
 
@@ -87,6 +82,7 @@ are you evaluating your design and implementation?**
 
 **What questions do you have for your critique partners? How can they best help
 you?**
++ I've included questions in the sections above about different design decisions. 
 
 **How much time did you spend on the project this week? If you're working in a
 team, how did you share the labor?**
