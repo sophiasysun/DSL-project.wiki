@@ -10,6 +10,8 @@ helpful in addressing the most pressing issues in your project? How will you
 incorporate the feedback into your work? Will you change something about the 
 design, implementation, or evaluation as a result?
 
+
+
 ## Description
 
 **TODO:** Fill in this part with information about your work this week:
@@ -21,6 +23,8 @@ design process.
 
 
 ### NEW FEATURES!
+
+** Custom Chords vs Custom Notes in Custom Chords ** 
 Last week, I implemented ```customChords```. An example of a ```customChords``` is: ```cc1 = (a c e f# g, 2, 8)``` (the inversion, which can be specified by an int < numNotes OR by the note name of the bottom note, is optional). 
 
 This week, I decided to implement ```customNotes```. Instead of specifying an entire chord, complete with the ```noteNames```, optional ```inversion```, and ```duration```, I now allow the user to just declare the ```noteNames``` in the form of ```customNotes```.
@@ -29,16 +33,33 @@ The idea for customNotes came from an inconvenience I observed: if a user common
 
 The user can declare ```customNotes``` very similarly to the way the user can declare ```customChords```. The user declares the ```name_of_customNotes``` ~ ```=``` ~ ```(``` ~ any_number_of_notes ~ ```)``` . (No two ```customChords```and ```customNotes``` can share the same name.) The user can then substitute the ```customNotes``` for any group_of_notes used in the ```customChords```, and alter the inversion and/or duration.
 
+In summary, the user can now declare ```customChords``` by specifying each of the notes in the  ```customChord``` individually, OR the user can declare ```customNotes``` that can be reused in any ```customChord```.
+
 The following is an example input that utilizes ```customNotes``` inside ```customChords```! 
 
 ![] (http://i.imgur.com/Nu9KsHQ.png)
 
-# BUGS:
 
-**
+** Header **
+The user can also now specify ```name_of_song``` ~ ```by``` ~ ```name_of_composer```!
 
 
+### BUGS:
 
+The following are the bugs I fixed/questions I addressed:  
+// doesn't work if the root has b or flat in it NOW WORKS
+Edge cases for transposition include: 
++ when the original key has sharps or flats
++ when the new key has sharps or flats
++ when each of the chords has a root with a sharp or flat (either in the original key, in the new key, or both)
+
+
+// in case there is double flat or sharp ????? tried replacing all # with is 
+
+Testing:
++ I made sure to start with 3 different types of keys: keys with roots with no accidentals, with sharps, and with flats. 
++ I started at the original key and went up every possible half step and down every possible half step (for ex, up 1, up 2, up 3... up 12, down 1, down 2, down 3... down 12. 
++ 
 
 **Inconsistencies with enharmonic notes during transposition**
 
@@ -47,6 +68,32 @@ The following is an example input that utilizes ```customNotes``` inside ```cust
 
 As you can tell from the photos above, c# and db are two ways to describe the "same note" but they produce different chords. I speculate that this is due to the way I assign quality arrays (either sharps, flats,  or ).
 When the transposition is ```up``` I assign the ```sharps``` (or ```sharps_eb```) array, but when the individual chord name has a flat, I assign the individual chord the ```flats``` (or ```flats_cf```) array. I need to rethink the logic for assigning these arrays, and letting individual chords override the overall assignment due to transposition direction.
+
+So far, I've created separate arrays to handle creating chords with enharmonic notes in them. 
++ ```sharps``` contains:      a, a#, b, **c**, c#, d, d#, e, **f**, f#, g, g#
++ ```flats``` contains:       a, bb, **b**, c, db, d, eb, **e**, f, gb, g, ab
+
+However, how would I handle chords with b# instead of c, e# instead of f, cb instead of b, and fb instead of e? I created two other arrays: 
++ ```sharps_eb``` contains:   a, a#, b, **b#**, c#, d, d#, e, **e#**, f#, g, g#
++ ```flats_cf``` contains:    a, bb, **cb**, c, db, d, eb, **fb**, f, gb, g, ab
+
+I also made a list of chords (root & quality) that include b# instead of c, e# instead of f, cb instead of b, and fb instead of e. 
+For example:
++ Has e#: c# major, c# dom7, c# maj7, a augmented
++ Has b#: g # major, g# major7, g# dom7, e augmented 
++ Has cb: f diminished (handled by another data strucutre), cb major, ab minor, fb major
++ Has fb: fb major, fb minor, fb dom7, fb dim7, fb maj7, d b minor, bb minor 
+
+I then created ```sharpExceptions``` and ```flatExceptions```
++ ```sharpExceptions``` are chords (that contain e# and b# instead of f and c) and iterate through ```sharps_eb``` 
++ ```flatExceptions``` are chords (that contain fb and cb instead of e and b) and iterate through ```flats_cf``` 
+
+
+However, chords with notes that have ```double sharps``` or ```double flats``` are still not accounted for. Thus, I also created ```enharmonicChords``` to account for chords with ```double sharps``` or ```double flats```. I j
+
+
+
+
 
 
 
@@ -61,3 +108,5 @@ you?**
 
 **How much time did you spend on the project this week? If you're working in a
 team, how did you share the labor?**
+
+About 15 hours
