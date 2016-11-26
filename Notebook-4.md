@@ -19,6 +19,24 @@ exciting milestones, preliminary results, etc. Feel free to include images
 code, and any other resources that you think will help clearly convey your
 design process.
 
+
+During Thanksgiving Week, I worked on several bugs:
+
+**
+
+
+
+
+**Inconsistencies with enharmonic notes during transposition**
+
+![](http://i.imgur.com/loeXn1N.png)
+![](http://i.imgur.com/hmlbdOt.png)
+
+As you can tell from the photos above, c# and db are two ways to describe the "same note" but they produce different chords. I speculate that this is due to the way I assign quality arrays (either sharps, flats,  or ).
+When the transposition is ```up``` I assign the ```sharps``` (or ```sharps_eb```) array, but when the individual chord name has a flat, I assign the individual chord the ```flats``` (or ```flats_cf```) array. I need to rethink the logic for assigning these arrays, and letting individual chords override the overall assignment due to transposition direction.
+
+
+
 ## Questions
 
 **What is the most pressing issue for your project? What design decision do
