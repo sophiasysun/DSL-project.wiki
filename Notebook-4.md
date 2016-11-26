@@ -20,7 +20,20 @@ code, and any other resources that you think will help clearly convey your
 design process.
 
 
-During Thanksgiving Week, I worked on several bugs:
+# NEW FEATURES!
+Last week, I implemented ```customChords```. An example of a ```customChords``` is: ```cc1 = (a c e f# g, 2, 8)``` (the inversion, which can be specified by an int < numNotes OR by the note name of the bottom note, is optional). 
+
+This week, I decided to implement ```customNotes```. Instead of specifying an entire chord, complete with the ```noteNames```, optional ```inversion```, and ```duration```, I now allow the user to just declare the ```noteNames``` in the form of ```customNotes```.
+
+The idea for customNotes came from an inconvenience I observed: if a user commonly uses a certain set of notes in a chord, for example, ```a c e f# g```, but wants to change the duration and inversion, the user has to "re-declare" the ```customChords``` each time. It would be useful to have a shorthand for a commonly-used set of notes. Thus, ```customNotes```! 
+
+The user can declare ```customNotes``` very similarly to the way the user can declare ```customChords```. The user declares the ```name_of_customNotes``` ~ ```=``` ~ ```(``` ~ any_number_of_notes ~ ```)``` . (No two ```customChords```and ```customNotes``` can share the same name.) The user can then substitute the ```customNotes``` for any group_of_notes used in the ```customChords```, and alter the inversion and/or duration.
+
+The following is an example input that utilizes ```customNotes``` inside ```customChords```! 
+
+![] (http://i.imgur.com/Nu9KsHQ.png)
+
+# BUGS:
 
 **
 
