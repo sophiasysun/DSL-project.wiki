@@ -26,7 +26,8 @@ design process.
 
 ### NEW FEATURES!
 
-** Custom Chords vs Custom Notes in Custom Chords ** 
+**Custom Chords vs Custom Notes in Custom Chords**
+
 Last week, I implemented ```customChords```. An example of a ```customChords``` is: ```cc1 = (a c e f# g, 2, 8)``` (the inversion, which can be specified by an int < numNotes OR by the note name of the bottom note, is optional). 
 
 This week, I decided to implement ```customNotes```. Instead of specifying an entire chord, complete with the ```noteNames```, optional ```inversion```, and ```duration```, I now allow the user to just declare the ```noteNames``` in the form of ```customNotes```.
@@ -42,7 +43,8 @@ The following is an example input that utilizes ```customNotes``` inside ```cust
 ![] (http://i.imgur.com/Nu9KsHQ.png)
 
 
-** Header **
+**Header**
+
 The user can also now specify ```name_of_song``` ~ ```by``` ~ ```name_of_composer```!
 
 
@@ -80,21 +82,20 @@ However, how would I handle chords with b# instead of c, e# instead of f, cb ins
 + ```flats_cf``` contains:    a, bb, **cb**, c, db, d, eb, **fb**, f, gb, g, ab
 
 I also made a list of chords (root & quality) that include b# instead of c, e# instead of f, cb instead of b, and fb instead of e. 
+
 For example:
+
 + Has e#: c# major, c# dom7, c# maj7, a augmented
 + Has b#: g # major, g# major7, g# dom7, e augmented 
 + Has cb: f diminished (handled by another data strucutre), cb major, ab minor, fb major
 + Has fb: fb major, fb minor, fb dom7, fb dim7, fb maj7, d b minor, bb minor 
 
-I then created ```sharpExceptions``` and ```flatExceptions```
+I then created ```sharpExceptions``` and ```flatExceptions```:
 + ```sharpExceptions``` are chords (that contain e# and b# instead of f and c) and iterate through ```sharps_eb``` 
 + ```flatExceptions``` are chords (that contain fb and cb instead of e and b) and iterate through ```flats_cf``` 
 
 
-However, chords with notes that have ```double sharps``` or ```double flats``` are still not accounted for. Thus, I also created ```enharmonicChords``` to account for chords with ```double sharps``` or ```double flats```. I j
-
-
-
+However, chords with notes that have ```double sharps``` or ```double flats``` are still not accounted for. Thus, I also created ```enharmonicChords``` to account for chords with ```double sharps``` or ```double flats```. 
 
 
 
