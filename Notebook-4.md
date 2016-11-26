@@ -20,7 +20,7 @@ code, and any other resources that you think will help clearly convey your
 design process.
 
 
-# NEW FEATURES!
+### NEW FEATURES!
 Last week, I implemented ```customChords```. An example of a ```customChords``` is: ```cc1 = (a c e f# g, 2, 8)``` (the inversion, which can be specified by an int < numNotes OR by the note name of the bottom note, is optional). 
 
 This week, I decided to implement ```customNotes```. Instead of specifying an entire chord, complete with the ```noteNames```, optional ```inversion```, and ```duration```, I now allow the user to just declare the ```noteNames``` in the form of ```customNotes```.
