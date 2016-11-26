@@ -10,7 +10,7 @@ helpful in addressing the most pressing issues in your project? How will you
 incorporate the feedback into your work? Will you change something about the 
 design, implementation, or evaluation as a result?
 
-
++ One question I asked my group was about choosing how to represent chords after transposition. For example, if the original key signature was C Major and the user wanted to transpose it up 1 step, would it now be considered C# Major or Db Major? Daniel and Matthew agreed that it's more intuitive to think of a note as # when transposing up, and b when transposing down. Thus, C Major -> up 1 would assign C# Major to the song, whereas D Major -> down 1 would assign Db Major to the song.
 
 ## Description
 
