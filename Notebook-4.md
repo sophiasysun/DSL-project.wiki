@@ -94,22 +94,45 @@ I then created ```sharpExceptions``` and ```flatExceptions```:
 + ```sharpExceptions``` are chords (that contain e# and b# instead of f and c) and iterate through ```sharps_eb``` 
 + ```flatExceptions``` are chords (that contain fb and cb instead of e and b) and iterate through ```flats_cf``` 
 
-
 However, chords with notes that have ```double sharps``` or ```double flats``` are still not accounted for. Thus, I also created ```enharmonicChords``` to account for chords with ```double sharps``` or ```double flats```. 
 
 
 
+**Other bugs**
+
+I don't have names for these other bugs, but it took an immense amount of time (~6 hours) to check every single possible transposition. What's really tricky is deciding what ```qualityArray``` to use depending on:
+1. the accidental (sharp, flat, or no sharps/no flats) of the original key
+2. the direction of the transposition
+3. the accidental (sharp, flat, or no sharps/no flats) of the root of each chord
+
+The following images display some of the issues that were shown before fixing the bugs. 
+
+
+http://i.imgur.com/I0CpIZB.png
+
+a cis e is weird
+
+
+
+
+
+
+**Changing implementation of handling inversions specified using note names**
+
+Before changing the implementation, I ran into a lot of bugs when the user specifies transposition and also specifies an inversion for a chord using note names (I'll call a ```noteName-designated inversion``` the ```bottomNote```. Essentially, the challenge lay in using the correct ```qualityArray``` to transpose both the rootNote of the chord and the bottomNote of the chord. My new implementation involves first calculating the relationship between the ```rootNote``` and ```bottomNote``` of each chord, translating the ```noteName-designated inversion``` into an ```integer-designated inversion```, and then using my general function ```shuffleArrayIndex``` to change the order of the notes, regardless of whether the original inversion was a ```noteName-designated inversion``` or an ```integer-designated inversion```.
 
 ## Questions
 
 **What is the most pressing issue for your project? What design decision do
 you need to make, what implementation issue are you trying to solve, or how
 are you evaluating your design and implementation?**
++ As of now, the user specifies the input file, runs the LilyPondGenerator, and copies the output into LilyBin for the desired sheet music in online and pdf form. The most pressing issue is to use shell scripting to do i/o redirection so that the user can specify the input file and get the LilyPond pdf directly. I think I've almost figured this part out.
 
 **What questions do you have for your critique partners? How can they best help
 you?**
++ As of now, the user can specify ```customNotes``` and ```customChords```. If the user uses transposition, I decided that all the chords that are **not** ```customChords``` will be translated. However, do you think that the notes in the ```customChords``` should also be translated? 
 
 **How much time did you spend on the project this week? If you're working in a
 team, how did you share the labor?**
 
-About 15 hours
+About 25 hours...
