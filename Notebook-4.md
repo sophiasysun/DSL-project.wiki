@@ -51,19 +51,15 @@ The user can also now specify ```name_of_song``` ~ ```by``` ~ ```name_of_compose
 ### BUGS:
 
 The following are the bugs I fixed/questions I addressed:  
-// doesn't work if the root has b or flat in it NOW WORKS
+
 Edge cases for transposition include: 
 + when the original key has sharps or flats
 + when the new key has sharps or flats
 + when each of the chords has a root with a sharp or flat (either in the original key, in the new key, or both)
 
-
-// in case there is double flat or sharp ????? tried replacing all # with is 
-
 Testing:
 + I made sure to start with 3 different types of keys: keys with roots with no accidentals, with sharps, and with flats. 
 + I started at the original key and went up every possible half step and down every possible half step (for ex, up 1, up 2, up 3... up 12, down 1, down 2, down 3... down 12. 
-+ 
 
 **Inconsistencies with enharmonic notes during transposition**
 
@@ -105,16 +101,11 @@ I don't have names for these other bugs, but it took an immense amount of time (
 2. the direction of the transposition
 3. the accidental (sharp, flat, or no sharps/no flats) of the root of each chord
 
-The following images display some of the issues that were shown before fixing the bugs. 
+The following image displays an example of an incorrect output: 
 
+![](http://i.imgur.com/I0CpIZB.png)
 
-http://i.imgur.com/I0CpIZB.png
-
-a cis e is weird
-
-
-
-
++ a cis e is incorrect
 
 
 **Changing implementation of handling inversions specified using note names**
@@ -127,6 +118,8 @@ Before changing the implementation, I ran into a lot of bugs when the user speci
 you need to make, what implementation issue are you trying to solve, or how
 are you evaluating your design and implementation?**
 + As of now, the user specifies the input file, runs the LilyPondGenerator, and copies the output into LilyBin for the desired sheet music in online and pdf form. The most pressing issue is to use shell scripting to do i/o redirection so that the user can specify the input file and get the LilyPond pdf directly. I think I've almost figured this part out.
++ The next task is to create some sort of "documentation" to teach the user what kinds of input are valid.
++ I've only been testing 3-note chord so far -- I also need to run tests on 4 note chords.
 
 **What questions do you have for your critique partners? How can they best help
 you?**
