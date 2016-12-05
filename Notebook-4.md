@@ -97,6 +97,7 @@ However, chords with notes that have ```double sharps``` or ```double flats``` a
 **Other bugs**
 
 I don't have names for these other bugs, but it took an immense amount of time (~6 hours) to check every single possible transposition. What's really tricky is deciding what ```qualityArray``` to use depending on:
+
 1. the accidental (sharp, flat, or no sharps/no flats) of the original key
 2. the direction of the transposition
 3. the accidental (sharp, flat, or no sharps/no flats) of the root of each chord
