@@ -13,17 +13,27 @@ Even without my DSL, the user wouldn't have to use a general-purpose language to
 
 My language's computational model describes the output of a piece. By specifying all the verses/sections with their respective chords, the user is specifying what they wish to see in the final sheet music. 
 
-The basic data structures in my DSL are HashMaps and ArrayLists. There are several types of data that the user can specify, but the most significant pieces of data are ```verses```, ```normal chords```, ```custom chords```, and ```custom notes```. 
+The basic data structures in my DSL are HashMaps and ArrayLists. There are several types of data that the user can specify, but the most significant pieces of data are ```verses```, ```normal chords```, ```custom chords```, and ```custom notes```. The user creates ```verses``` by declaring the ```verse name```, followed by ```{```, and then lists all the chords in this verse in separate lines. Every additional ```chord```, whether ```normal chord``` or ```custom chord``` is added to an ```ArrayList of chords```. When the user is done specifying the chords in a certain verse, the user "ends" the verse with ```}```. Then, the ```verse name``` and the accumulating ```ArrayList of chords``` are placed into a HashMap, with the HashMap key = ```verse name``` and the HashMap value = ```ArrayList of chords``` corresponding with that ```verse```. The ```verse``` is then added to an ```ArrayList of verses```, called the ```song```. When any of the existing ```verses``` are later referenced in the piece, the program looks up the ```verse name``` in ```song```, aka the ```ArrayList of verses```, and finds the ```ArrayList of chords``` that correspond with the ```verse name```. This ```ArrayList of chords``` is then added again to the ```song```. 
 
 
 
-What are the basic data structures in your DSL, if any? How does a the user create and manipulate data?
 What are the basic control structures in your DSL, if any? How does the user specify or manipulate control flow?
-What kind(s) of input does a program in your DSL require? What kind(s) of output does a program produce?
+
+The program input is a text file specifying all the verses in a song, and the chords that are in each verse. The program produces a pdf of the sheet music corresponding with the verses and chords specified in the input. 
+
+There are 
+
 Error handling: How can programs go wrong, and how does your language communicate those errors to the user?
+
 What tool support (e.g., error-checking, development environments) does your project provide?
+
 Are there any other DSLs for this domain? If so, what are they, and how does your language compare to these other languages?
-Note: Your language design overview can serve as a good first draft of the language design details section.
+
+There are no other DSLs for this domain; most music generating programs require users to specify all the notes in the music, instead of allowing users to specify chords that the DSL interprets and displays. Other tangentially-related DSLs transpose music or randomly generate chord progressions / note progressions. 
+
+Example program:
+
+On my `personal website`, you can find an example input, and the corresponding output sheet music pdf. This page also shows the corresponding output sheet music pdf when the user alters the example input by specifying a transposition. 
 
 Example program(s): Provide one or more examples that give the casual reader a good sense of your language. Include inputs and outputs. Think of this section as "Tutorial By Example". You might combine this section with the previous one, i.e., use examples to help describe your language.
 
