@@ -1,11 +1,11 @@
-Introduction: 
+##Introduction: 
 
 _Describe your domain and motivate the need for a DSL (i.e., how could domain-experts use and benefit from a DSL?). What is the essence of your language, and why is it a good language for this domain?_
 
 My domain is music generation, and musicians who can read sheet music but don't know music theory well enough to read chord sheets quickly are the best users for this DSL. The essence of the language is translating chords, given each chord's root, quality, inversion, and duration, into the sheet music representation of that chord. It's a good language for this domain because as compared to programs such as LilyPond, NoteFlight, MuseScore, it's provides the most abstraction for writing simple music (and is thus fastest music creation tool). It also fills in a knowledge gap that a lot of musicians have; many musicians don't know enough music theory to read chord sheets quickly, but can read sheet music. Through this language, users can write basic information about the chords in a piece, and receive a sheet music representation of those chords. My DSL essentially works as an interpreter and abstraction so that users can specify simple information and get easy-to-read sheet music in return.
 
 
-Language design details:
+##Language design details:
 
 A user specifies basic information about the piece (title, composer, key signature, time signature, clef) and then lists all the chords in all the sections/verses of the song in order of appearance. The user then saves this information in a text file, and runs a terminal command with 2 arguments: the text file and the location+name of the output pdf. After the command is run, the sheet music pdf will pop up and also be saved where the user specifies.
 
@@ -15,27 +15,28 @@ My language's computational model describes the output of a piece. By specifying
 
 The basic data structures in my DSL are HashMaps and ArrayLists. There are several types of data that the user can specify, but the most significant pieces of data are ```verses```, ```normal chords```, ```custom chords```, and ```custom notes```. The user creates ```verses``` by declaring the ```verse name```, followed by ```{```, and then lists all the chords in this verse in separate lines. Every additional ```chord```, whether ```normal chord``` or ```custom chord``` is added to an ```ArrayList of chords```. When the user is done specifying the chords in a certain verse, the user "ends" the verse with ```}```. Then, the ```verse name``` and the accumulating ```ArrayList of chords``` are placed into a HashMap, with the HashMap key = ```verse name``` and the HashMap value = ```ArrayList of chords``` corresponding with that ```verse```. The ```verse``` is then added to an ```ArrayList of verses```, called the ```song```. When any of the existing ```verses``` are later referenced in the piece, the program looks up the ```verse name``` in ```song```, aka the ```ArrayList of verses```, and finds the ```ArrayList of chords``` that correspond with the ```verse name```. This ```ArrayList of chords``` is then added again to the ```song```. 
 
-
-
-What are the basic control structures in your DSL, if any? How does the user specify or manipulate control flow?
+There aren't really any basic control structures in my DSL; I use no `for-loops`, `while-loops`, or `if-else-blocks`. The user simply lists, in order, all the verses (and their respective chords) that will be in a song. However, the user can kind of manipulate a control flow of sorts by referencing any previous-declared `verse/section` in the order that the `verse/section` should be repeated in the song.
 
 The program input is a text file specifying all the verses in a song, and the chords that are in each verse. The program produces a pdf of the sheet music corresponding with the verses and chords specified in the input. 
 
-There are 
+There are many ways that a program can go wrong, and I list them below:
++ Not surrounding the song title with quotes
++ Not listing the duration of a chord
++ Listing an impossible inversion
++ Declaring a new `verse` OR new `customChord` OR`customNotes` that already exist
++ Referencing a `verse` OR `customChord` OR `customNotes` that does not already exist
 
-Error handling: How can programs go wrong, and how does your language communicate those errors to the user?
+If there are any errors, the language stops processing the file, prints the error message, and does not print the pdf of the score. However, one feature I didn't get to implement was tool support, such as error-checking or development environments for the code. While I provide instructions and bash scripts to minimize the amount of work the user puts into typing commands to do I/O redirection.
 
-What tool support (e.g., error-checking, development environments) does your project provide?
-
-Are there any other DSLs for this domain? If so, what are they, and how does your language compare to these other languages?
+**Other DSLs** 
 
 There are no other DSLs for this domain; most music generating programs require users to specify all the notes in the music, instead of allowing users to specify chords that the DSL interprets and displays. Other tangentially-related DSLs transpose music or randomly generate chord progressions / note progressions. 
 
-Example program:
+**Example program:**
 
 On my [personal website](http://sophia-sun.wixsite.com/chordinterpreter/examples), you can find an example input, and the corresponding output sheet music pdf. This page also shows the corresponding output sheet music pdf when the user alters the example input by specifying a transposition. 
 
-Language implementation: 
+**Language implementation:**
 
 I chose to use Java, because it's the language I'm most familiar with. While I don't know much about Java's disadvantages as compared to other programming languages, I am familiar with reading and writing to files in Java, and I know that the parsing my DSL requires is simple enough for Java to handle. 
 
@@ -45,10 +46,14 @@ My DSL is an external DSL, and
 Is yours an external or an internal DSL (or some combination thereof)? Why is that the right design?
 
 
-Provide an overview of the architecture of your language: front, middle, and back-end, along with any technologies used to implement these components.
+**Overview of the architecture of my DSL**
++ Front end: all my documentation and examples are detailed on the website that I created for this project. There's not much "front-end _design_"; the user can open any text editor, enter their input, save the text file anywhere they'd like, and use the correct `filepath`/`file name` as an argument when running the language. The bash scripts I used also count as the front end, because the user interacts with them directly after downloading the project file from my website. I learned to use `sh` files to implement the bash scripts.
++ Middle end: I'd like to think of the middle end as the parser. `Parser` is a java class that parses tokens from every line of the input that is not blank and not a comment. `WriterHelper` is a java class (that I didn't write) that supports reading and writing to files
++ Back end: The `NoteProducer`, `Notes`, `QualityIntervals`, `StringManipulation`, and `Verse` serve as the backend of this project.
 
+**"Parsing"**
 
-"Parsing": How does your DSL take a user program and turn it into something that can be executed? How do the data and control structures of your DSL connect to the underlying semantic model?
+_How does your DSL take a user program and turn it into something that can be executed? How do the data and control structures of your DSL connect to the underlying semantic model?_
 
 My DSL uses a BufferedReader and BufferedWriter to parse the input text file. The BufferedReader traverses through the entire text file, adding non-empty and non-comment lines to `ArrayList<String> txtFile`. The DSL expects `txtFile.get(0)` to contain either information about the `title` and `composer` (but this is option) or to skip directly to information about the `clef`, `octave`, `key signature`, and `time signature`. The 
 
@@ -61,9 +66,7 @@ Execution: How did you implement the computational model? Describe the structure
 
 In particular, how do the semantics of your host language differ from the semantics of your DSL?
 
-Note: Your language implementation overview can serve as a good first draft of language implementation section.
-
-Evaluation: Provide some analysis of the work you did. In particular:
+**Evaluation**
 
 How "DSL-y" is your language? How close or far away is it from a general- purpose language?
 What works well in your language? What are you particularly pleased with?
