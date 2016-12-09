@@ -33,18 +33,34 @@ There are no other DSLs for this domain; most music generating programs require 
 
 Example program:
 
-On my `personal website`, you can find an example input, and the corresponding output sheet music pdf. This page also shows the corresponding output sheet music pdf when the user alters the example input by specifying a transposition. 
+On my [personal website](http://sophia-sun.wixsite.com/chordinterpreter/examples), you can find an example input, and the corresponding output sheet music pdf. This page also shows the corresponding output sheet music pdf when the user alters the example input by specifying a transposition. 
 
-Example program(s): Provide one or more examples that give the casual reader a good sense of your language. Include inputs and outputs. Think of this section as "Tutorial By Example". You might combine this section with the previous one, i.e., use examples to help describe your language.
+Language implementation: 
 
-Language implementation: Describe your implementation. In particular, answer the following questions:
+I chose to use Java, because it's the language I'm most familiar with. While I don't know much about Java's disadvantages as compared to other programming languages, I am familiar with reading and writing to files in Java, and I know that the parsing my DSL requires is simple enough for Java to handle. 
 
-What host language did you use (i.e., in what language did you implement your DSL)? Why did you choose this host language (i.e., why is it well-suited for your language design)?
+My DSL is an external DSL, and 
+
+
 Is yours an external or an internal DSL (or some combination thereof)? Why is that the right design?
+
+
 Provide an overview of the architecture of your language: front, middle, and back-end, along with any technologies used to implement these components.
+
+
 "Parsing": How does your DSL take a user program and turn it into something that can be executed? How do the data and control structures of your DSL connect to the underlying semantic model?
+
+My DSL uses a BufferedReader and BufferedWriter to parse the input text file. The BufferedReader traverses through the entire text file, adding non-empty and non-comment lines to `ArrayList<String> txtFile`. The DSL expects `txtFile.get(0)` to contain either information about the `title` and `composer` (but this is option) or to skip directly to information about the `clef`, `octave`, `key signature`, and `time signature`. The 
+
+
+
+
 Intermediate representation: What data structure(s) in the host language do you use to represent a program in your DSL?
-Execution: How did you implement the computational model? Describe the structure of your code and any special programming techniques you used to implement your language. In particular, how do the semantics of your host language differ from the semantics of your DSL?
+
+Execution: How did you implement the computational model? Describe the structure of your code and any special programming techniques you used to implement your language. 
+
+In particular, how do the semantics of your host language differ from the semantics of your DSL?
+
 Note: Your language implementation overview can serve as a good first draft of language implementation section.
 
 Evaluation: Provide some analysis of the work you did. In particular:
@@ -54,4 +70,10 @@ What works well in your language? What are you particularly pleased with?
 What could be improved? For example, how could the user's experience be better? How might your implementation be simpler or more cohesive? Are there more features you'd like to have? Does your current implementation differ from your larger vision for the language?
 Re-visit your evaluation plan from the beginning of the project. Which tools have you used to evaluate the quality of your design? What have you learned from these evaluations? Have you made any significant changes as a result of these tools, the critiques, or user tests?
 Where did you run into trouble and why? For example, did you come up with some syntax that you found difficult to implement, given your host language choice? Did you want to support multiple features, but you had trouble getting them to play well together?
-If you worked as a pair, describe how you have divided your labor and whether that division has worked well.
+I ran into some trouble when I wanted to have multiple ways to specify transposition. There were a lotttt of tricky edge cases because I had to account for enharmonic notes.
+ I ecause of th
+
+One really important lesson I learned from creating `ChordInterpreter` is that regardless of how simple a feature may be, you should always try to implement it in the most efficient and scalable way possible. I really appreciated Daniel's recent comment about creating parsers. He suggested the following: "I would suggest, instead, storing the tokens in a linked list. Then, each time you check a token, you "consume" it (pop_front, or something similar), and so you are only ever looking at the beginning of the list. This is a somewhat common strategy that we learned about in PLs. It seems especially suited to your language, since you don't need to look very far past the current token you are consuming to know how to parse it. Also, this might make it easier to provide useful parser errors. I would definitely recommend including useful and descriptive error messages, since the domain of your language is for beginners." If I had more time on this project, I would transform my parsing method into this one, instead of looking at each line, splitting up the line by spaces into an array of strings, and going through each index of that array. 
+
+
+
