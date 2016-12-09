@@ -11,8 +11,12 @@ A user specifies basic information about the piece (title, composer, key signatu
 
 Even without my DSL, the user wouldn't have to use a general-purpose language to compose sheet music -- the user can use LilyPond. However, asking the user of my DSL to use LilyPond directly would be difficult; LilyPond syntax requires the user to specify every note in a chord, whereas the problem that many users of my DSL face is that they do not know music theory well enough to specify every note in a chord. The syntax of my language helps users write programs more easily than the syntax of a general-purpose language because the syntax is an abstraction of LilyPond syntax and has an appropriately simple grammar. 
 
-How does the syntax of your language help users write programmers more easily than the syntax of a general-purpose language?
-What is the basic computation that your language performs (i.e., what is the computational model)?
+My language's computational model describes the output of a piece. By specifying all the verses/sections with their respective chords, the user is specifying what they wish to see in the final sheet music. 
+
+The basic data structures in my DSL are HashMaps and ArrayLists. There are several types of data that the user can specify, but the most significant pieces of data are ```verses```, ```normal chords```, ```custom chords```, and ```custom notes```. 
+
+
+
 What are the basic data structures in your DSL, if any? How does a the user create and manipulate data?
 What are the basic control structures in your DSL, if any? How does the user specify or manipulate control flow?
 What kind(s) of input does a program in your DSL require? What kind(s) of output does a program produce?
