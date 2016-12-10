@@ -25,6 +25,7 @@ There are many ways that a program can go wrong, and I list them below:
 + Listing an impossible inversion
 + Declaring a new `verse` OR new `customChord` OR`customNotes` that already exist
 + Referencing a `verse` OR `customChord` OR `customNotes` that does not already exist
++ Declaring a verse with no chords in it.
 
 If there are any errors, the language stops processing the file, prints the error message, and does not print the pdf of the score. However, one feature I didn't get to implement was tool support, such as error-checking or development environments for the code. While I provide instructions and bash scripts to minimize the amount of work the user puts into typing commands to do I/O redirection.
 
@@ -68,7 +69,14 @@ In particular, how do the semantics of your host language differ from the semant
 
 **Evaluation**
 
-How "DSL-y" is your language? How close or far away is it from a general- purpose language?
+My language is very "DSL-y" and very far from a general-purpose language. `ChordInterpreter` is a computer programming language, has a language nature, has limited expressiveness, and has a domain focus.
++ **Computer Programming Language:** The user types commands into a text file, then calls my program on that language to execute the proper computations needed to generate the output: sheet music in pdf form.
++ **Language Nature:** `ChordInterpreter` has a set of syntax that allows its expressions to be composed together. Although there is flexibility and there are options to abbreviate certain sections of the language, other parts of the language are more structured and strict in terms of how the syntax is constructed. The smallest component of a chord is a note, and notes can be explicitly named, one after another, or combined into `customNotes`. Then, groups of notes can be used in `chords`. `Chords` are group together to form a single `verse`, and 1+ `verses` form a `song`.
++ **Limited Expressiveness:** `ChordInterpreter` is object-oriented, and requires the user to declare objects that they can then use later in the program. However, this language can only express progressions of chords in music; it's not as well-suited for expressing progressions of individual notes, nor is it suited to add lyrics to the music. 
++ Domain Focus!!!!
+
+
+
 What works well in your language? What are you particularly pleased with?
 What could be improved? For example, how could the user's experience be better? How might your implementation be simpler or more cohesive? Are there more features you'd like to have? Does your current implementation differ from your larger vision for the language?
 
