@@ -41,11 +41,7 @@ On my [personal website](http://sophia-sun.wixsite.com/chordinterpreter/examples
 
 I chose to use Java, because it's the language I'm most familiar with. While I don't know much about Java's disadvantages as compared to other programming languages, I am familiar with reading and writing to files in Java, and I know that the parsing my DSL requires is simple enough for Java to handle. 
 
-My DSL is an external DSL, and 
-
-
-Is yours an external or an internal DSL (or some combination thereof)? Why is that the right design?
-
+An external DSL is a language separate from the main language of the application it works in, and a script in an external DSL will usually be parsed by code in the host application using text parsing techniques. My DSL fits very cleanly under the external DSL category -- it doesn't look like Java code at all, aside from the use of `{` and `}` to mark the separation of various sections. This proved to be the right design -- after all, I wanted it to appeal to musicians and coders of all levels, and I know I was successful in designing an intuitive language because friends who had never coded before found the syntax to be writeable upon first glance.
 
 **Overview of the architecture of my DSL**
 + Front end: all my documentation and examples are detailed on the website that I created for this project. There's not much "front-end _design_"; the user can open any text editor, enter their input, save the text file anywhere they'd like, and use the correct `filepath`/`file name` as an argument when running the language. The bash scripts I used also count as the front end, because the user interacts with them directly after downloading the project file from my website. I learned to use `sh` files to implement the bash scripts.
@@ -59,13 +55,11 @@ _How does your DSL take a user program and turn it into something that can be ex
 My DSL uses a BufferedReader and BufferedWriter to parse the input text file. The BufferedReader traverses through the entire text file, adding non-empty and non-comment lines to `ArrayList<String> txtFile`. The DSL expects `txtFile.get(0)` to contain either information about the `title` and `composer` (but this is option) or to skip directly to information about the `clef`, `octave`, `key signature`, and `time signature`. The 
 
 
-
-
 Intermediate representation: What data structure(s) in the host language do you use to represent a program in your DSL?
 
 Execution: How did you implement the computational model? Describe the structure of your code and any special programming techniques you used to implement your language. 
 
-In particular, how do the semantics of your host language differ from the semantics of your DSL?
+The semantics of my host language differ greatly from the semantics of my DSL; while the host language uses many, many ArrayLists and HashMaps, these data structures don't appear in my DSL. For example, while the host language accumulates/constantly updates new `notes` that are added to `chords`, new `chords` that are added to `verses`, and new `verses` that are added to the `song`, the user cannot tell how these elements are all being added together in the host language because the user only lists what they want to see in the output of the program, and the user doesn't have to specify any of the data structures that are used to produce this output. Again, I intended to make this DSL useful and accessible to people of all coding and music backgrounds, and given the "constraint satisfaction" model, in which programs describe the solution, I felt that it would be appropriate for the DSL to be a significant abstraction of the host language. 
 
 **Evaluation**
 
@@ -78,7 +72,17 @@ My language is very "DSL-y" and very far from a general-purpose language. `Chord
 Transposing works especially well in my language! I tried to very thoroughly test 
 
 What works well in your language? What are you particularly pleased with?
-What could be improved? For example, how could the user's experience be better? How might your implementation be simpler or more cohesive? Are there more features you'd like to have? Does your current implementation differ from your larger vision for the language?
+
+
+Although I implemented all the features that I hoped to implement, including bringing it all together with a website, I think my code could be improved. I should have used the method Daniel mentioned to parse the input, and if I continue to build on my project, I will change the overall architecture for parsing before implementing new features. I think that it also might be a hassle for the user to place every chord on its own line; maybe a more space efficient and "aesthetically pleasing" way to write the input would be to do put all the chords in a single phrase in one line. I think there are two ways to do this:
+
+> d M, 1, 2 | c M, e, 8 | c M, e, 8
+
+OR
+
+> (d M, 1, 2) (c M, e, 8) (c M, e, 8)
+
+Listing one chord on each line makes the input very long, and if the user is copying the chords from a chord sheet, it might be easier for the user to keep track of where they are in the chord sheet and input file if the user could mirror the chord sheet (for example, if the chord sheet lists 3 chords in a phrase, then the user can list these 3 chords in one line). This would also make it easier to implement another feature: phrases. Phrases can be thought of like "mini verses" in that they're sections of chords that are repeated again and again. I think the current implementation matches the larger vision I had for the language from the conception of this idea, but I'm also open to other ideas about how to improve the user's experience and create a more simple / cohesive implementation.
 
 
 Re-visit your evaluation plan from the beginning of the project. Which tools have you used to evaluate the quality of your design? What have you learned from these evaluations? Have you made any significant changes as a result of these tools, the critiques, or user tests?
